@@ -125,6 +125,7 @@ void toggleFlipScreen();
 void toggleTimeOnTop();
 void toggleAppText();
 void toggleBtnFuncWhileConnected();
+void toggleLunarMode();
 void toggleAutoSleep();
 void toggleQuickBoot();
 void cycleDriftComp();
@@ -173,6 +174,7 @@ char menuTapTareLabel[] = "2x Tap Tare o";
 char menuTapTimerLabel[] = "3x Tap Timer o";
 char menuHeartbeatLabel[] = "Heartbeat o";
 char menuBleButtonsLabel[] = "BLE Buttons o";
+char menuLunarModeLabel[] = "Lunar Mode o";
 char menuFlipScreenLabel[] = "Flip Screen o";
 char menuTimeOnTopLabel[] = "Top: Weight";
 char menuAppTextLabel[] = "App Text o";
@@ -210,6 +212,7 @@ const Menu menuWiFiResetOption = { "Reset WiFi", resetWifi, NULL, &menuConnectio
 #endif
 const Menu menuHeartbeat = { menuHeartbeatLabel, toggleHeartbeat, NULL, &menuConnections };
 const Menu menuBleButtons = { menuBleButtonsLabel, toggleBtnFuncWhileConnected, NULL, &menuConnections };
+const Menu menuLunarMode = { menuLunarModeLabel, toggleLunarMode, NULL, &menuConnections };
 const Menu *const connectionsMenu[] = {
   &menuConnectionsBack,
 #if HDS_FEATURE_WIFI
@@ -217,6 +220,7 @@ const Menu *const connectionsMenu[] = {
 #endif
   &menuHeartbeat,
   &menuBleButtons,
+  &menuLunarMode,
 #if HDS_FEATURE_WIFI
   &menuWiFiStatusOption,
 #if HDS_FEATURE_PULL_OTA
@@ -620,6 +624,13 @@ void toggleTimeOnTop() {
 void toggleBtnFuncWhileConnected() {
   toggleStoredBool(b_btnFuncWhileConnected, KEY_BTN_CONN, "BLE Buttons",
                    menuBleButtonsLabel);
+}
+
+void toggleLunarMode() {
+  if (toggleStoredBool(b_lunarModeOnBoot, KEY_LUNAR_MODE, "Lunar Mode",
+                       menuLunarModeLabel)) {
+    markMenuRestartRequired();
+  }
 }
 
 void toggleAutoSleep() {
@@ -1722,6 +1733,7 @@ void refreshMenuRows() {
   updateToggleLabel(menuAppTextLabel, appTextIsEnabled());
   updateToggleLabel(menuHeartbeatLabel, b_requireHeartBeat);
   updateToggleLabel(menuBleButtonsLabel, b_btnFuncWhileConnected);
+  updateToggleLabel(menuLunarModeLabel, b_lunarModeOnBoot);
   updateToggleLabel(menuFlipScreenLabel, b_screenFlipped);
   updateToggleLabel(menuAutoSleepLabel, b_autoSleep);
   updateToggleLabel(menuQuickBootLabel, b_quickBoot);

@@ -383,8 +383,13 @@ class Fff4Callbacks : public BLECharacteristicCallbacks {
   }
 };
 
+#include "ble_lunar.h"
 
 void ble_init() {
+  if (b_lunarModeActive) {
+    lunarBleInit();
+    return;
+  }
   BLEDevice::init("Decent Scale");
   pServer = BLEDevice::createServer();
   pServer->setCallbacks(new MyServerCallbacks());
@@ -563,6 +568,7 @@ void processBleStatusResponse() {
 }
 
 static void bleNotifyReadPacket(uint8_t *data, size_t len) {
+  if (b_lunarModeActive && !acaiaIsFrame(data, len)) return;
   portENTER_CRITICAL(&bleFff4Mux);
   const bool directNotifyRequired = bleDirectNotifyRequired;
   const uint16_t connectionHandle = connId;
@@ -606,6 +612,10 @@ void sendBleGyro() {
 
 void sendBleWeight() {
   if (!bleCanNotifyCurrent()) return;
+  if (b_lunarModeActive) {
+    sendLunarWeight();
+    return;
+  }
   byte data[7];
   buildWeightPacket(data);
   bleNotifyReadPacket(data, 7);

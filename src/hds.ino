@@ -1211,6 +1211,12 @@ void setup() {
   delay(50);
 #endif
   b_requireHeartBeat = storageGetBool(KEY_HEARTBEAT, true);
+  b_lunarModeOnBoot = storageGetBool(KEY_LUNAR_MODE, false);
+  b_lunarModeActive = b_lunarModeOnBoot;
+  if (b_lunarModeActive) {
+    b_requireHeartBeat = false;
+    Serial.println("Lunar mode on: emulating an Acaia Lunar over BLE");
+  }
   Serial.println("Begin!");
 #if defined(ACC_MPU6050) || defined(ACC_BMA400)
   ACC_init();
@@ -2451,6 +2457,7 @@ void loop() {
   }
 
   processBleStatusResponse();
+  processLunarStatusResponse();
   processBleVoltageResponse();
   serviceFuelGauge();
   if (powerCadence.chargeCheck.shouldRun(millis(), 200)) {

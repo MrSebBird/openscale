@@ -34,6 +34,7 @@ constexpr const char *KEY_BAT_CAPACITY_SET = "bat_cap_set";
 constexpr const char *KEY_BAT_CAPACITY = "bat_capacity";
 constexpr const char *KEY_BAT_RESEAL = "bat_reseal";
 constexpr const char *KEY_WOW_INTERVAL = "wow_interval";
+constexpr const char *KEY_LUNAR_MODE = "lunar_mode";
 #if HDS_ENABLE_ENERGY_MENU
 constexpr const char *KEY_ENERGY_SCHEMA = "energy_schema";
 constexpr uint16_t ENERGY_SCHEMA_VERSION = 10;
